@@ -39,7 +39,8 @@ RELEASE_AFTER = 8  # seconds the score stays up after the quiz
 
 
 def svg(body, w=W, h=H):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" fill="none" '
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'viewBox="0 0 {w} {h}" fill="none" '
             f'stroke-linecap="round" stroke-linejoin="round">'
             f'<rect width="{w}" height="{h}" fill="#000"/>{body}</svg>\n')
 
@@ -59,9 +60,10 @@ def text(x, y, s, size=24, fill=WHITE, anchor="middle", weight="normal"):
 
 
 def wrap(s, chars):
-    """Words into lines of at most `chars` characters."""
+    """Words into lines of at most `chars` characters (a no-break space, as
+    in 1 925 000, keeps a number together)."""
     lines, cur = [], ""
-    for word in str(s).split():
+    for word in [w for w in str(s).replace("\n", " ").split(" ") if w]:
         if cur and len(cur) + 1 + len(word) > chars:
             lines.append(cur)
             cur = word
