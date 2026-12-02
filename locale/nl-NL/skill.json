@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-geometry-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-geometry-practice",
+  "package_name": "ovos-skill-geometry-practice",
+  "pip_spec": "ovos-skill-geometry-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Meetkunde oefenen",
+  "description": "Meetkunde oefenen - quizzen en lessen over begrippen, formules en de stelling van Pythagoras, met de figuren op het scherm. Volledig offline.",
+  "examples": [
+    "overhoor me over meetkundige begrippen",
+    "overhoor me over oppervlakte en omtrek",
+    "overhoor me over pythagoras",
+    "quiz me over figuren",
+    "leer me begrippen"
+  ],
+  "tags": [
+    "geometry",
+    "education",
+    "math",
+    "quiz",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png"
+}

@@ -194,6 +194,13 @@ CATEGORY_NAMES = {
     "de-de": {"term": "begriffe", "shape2d": "2d formen", "shape3d": "3d formen"},
     "fr-fr": {"term": "termes", "shape2d": "formes en 2d", "shape3d": "formes en 3d"},
     "es-es": {"term": "términos", "shape2d": "formas en 2d", "shape3d": "formas en 3d"},
+    "it-it": {"term": "termini", "shape2d": "figure 2d", "shape3d": "figure 3d"},
+    "nl-nl": {"term": "begrippen", "shape2d": "2d figuren", "shape3d": "3d figuren"},
+    "pt-pt": {"term": "termos", "shape2d": "figuras 2d", "shape3d": "figuras 3d"},
+    "pt-br": {"term": "termos", "shape2d": "figuras 2d", "shape3d": "figuras 3d"},
+    "ca-es": {"term": "termes", "shape2d": "figures 2d", "shape3d": "figures 3d"},
+    "gl-es": {"term": "termos", "shape2d": "figuras 2d", "shape3d": "figuras 3d"},
+    "eu-es": {"term": "terminoak", "shape2d": "2d irudiak", "shape3d": "3d irudiak"},
 }
 CATEGORY_NAME_TO_KEY = {
     lang: {name.strip().lower(): key for key, name in names.items()}

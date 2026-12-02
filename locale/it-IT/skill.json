@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-geometry-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-geometry-practice",
+  "package_name": "ovos-skill-geometry-practice",
+  "pip_spec": "ovos-skill-geometry-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Esercizi di geometria",
+  "description": "Esercizi di geometria - quiz e lezioni su termini, formule e teorema di Pitagora, con le figure sullo schermo. Completamente offline.",
+  "examples": [
+    "fammi un quiz sui termini di geometria",
+    "fammi un quiz su area e perimetro",
+    "fammi un quiz su pitagora",
+    "fammi un quiz sulle figure",
+    "insegnami i termini"
+  ],
+  "tags": [
+    "geometry",
+    "education",
+    "math",
+    "quiz",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png"
+}

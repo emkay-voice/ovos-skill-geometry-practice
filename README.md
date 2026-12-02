@@ -2,8 +2,9 @@
 
 Interactive geometry quizzes and teach-then-practice - glossary term
 recognition, area/perimeter/circumference calculation, and
-Pythagoras' theorem. Fully offline, available in English, Danish,
-German, French, and Spanish.
+Pythagoras' theorem. Fully offline, available in all of Emkay's
+languages: English, Danish, German, Spanish, French, Italian, Dutch,
+Portuguese (Brazil and Portugal), Catalan, Galician and Basque.
 
 It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
 the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).

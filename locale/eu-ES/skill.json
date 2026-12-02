@@ -1,0 +1,24 @@
+{
+  "skill_id": "ovos-skill-geometry-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-geometry-practice",
+  "package_name": "ovos-skill-geometry-practice",
+  "pip_spec": "ovos-skill-geometry-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Geometria praktikatu",
+  "description": "Geometria praktikatu - terminoen, formulen eta Pitagorasen teoremaren galdetegiak eta ikasgaiak, irudiak pantailan. Konexiorik gabe.",
+  "examples": [
+    "egin geometriako terminoen galdetegi bat",
+    "egin pitagorasen galdetegi bat",
+    "egin irudien galdetegi bat",
+    "irakatsi terminoak"
+  ],
+  "tags": [
+    "geometry",
+    "education",
+    "math",
+    "quiz",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png"
+}

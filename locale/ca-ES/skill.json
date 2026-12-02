@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-geometry-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-geometry-practice",
+  "package_name": "ovos-skill-geometry-practice",
+  "pip_spec": "ovos-skill-geometry-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Pràctica de geometria",
+  "description": "Pràctica de geometria - qüestionaris i lliçons sobre termes, fórmules i el teorema de Pitàgores, amb les figures a la pantalla. Totalment fora de línia.",
+  "examples": [
+    "fes-me un qüestionari de termes de geometria",
+    "fes-me un qüestionari d'àrea i perímetre",
+    "fes-me un qüestionari de pitàgores",
+    "fes-me un qüestionari de figures",
+    "ensenya'm termes"
+  ],
+  "tags": [
+    "geometry",
+    "education",
+    "math",
+    "quiz",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png"
+}
