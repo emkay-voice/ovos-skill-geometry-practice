@@ -20,17 +20,19 @@ from pathlib import Path
 
 import pytest
 
+
 def _cased(lang):
     """locale folder name for a lang tag: en-us -> en-US."""
     a, _, b = lang.partition("-")
     return f"{a}-{b.upper()}" if b else a
+
 
 LOCALES = ["en-us", "da-dk", "de-de", "fr-fr", "es-es"]
 LOCALE_DIR = Path(__file__).resolve().parents[1] / "locale"
 
 REQUIRED_INTENTS = [
     "quiz_terms", "quiz_area_perimeter", "quiz_pythagoras",
-    "teach_me", "teach_pythagoras", "quiz_taught",
+    "teach_me", "teach_pythagoras", "quiz_taught", "quiz_figures",
 ]
 REQUIRED_DIALOGS = [
     "quiz_question_definition", "quiz_question_rectangle", "quiz_question_square",
@@ -40,6 +42,7 @@ REQUIRED_DIALOGS = [
     "teach_definition", "teach_formula", "teach_pythagoras", "teach_example_pythagoras",
     "continue_teaching_prompt", "teaching_finished", "nothing_taught_yet",
     "category_not_understood",
+    "quiz_question_figure", "quiz_incorrect_figure", "needs_screen",
     # worked-example dialogs duplicated from ovos-skill-geometry (see DEVELOPMENT.md)
     "area_of_rectangle", "perimeter_of_rectangle", "area_of_square", "perimeter_of_square",
     "area_of_triangle", "area_of_circle", "circumference_of_circle",

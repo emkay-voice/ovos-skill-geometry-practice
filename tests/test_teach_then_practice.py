@@ -31,7 +31,7 @@ def test_teach_me_terms_teaches_all_ten_terms(skill):
     assert len(skill._taught_keys) == 10
     assert all(k for k in skill._taught_keys)
     final = skill.speak_dialog.call_args_list[-1]
-    assert final == (("teaching_finished", {"count": 10}), {})
+    assert final == (("teaching_finished", {"count": 10}), {"wait": True})
 
 
 def test_teach_me_2d_shapes_includes_formula_for_rectangle(skill):
@@ -71,6 +71,6 @@ def test_teach_pythagoras_records_sentinel(skill):
     skill.speak_dialog = MagicMock()
     skill.handle_teach_pythagoras(_msg())
     assert skill._taught_keys == ["_pythagorean"]
-    skill.speak_dialog.assert_called_once_with("teaching_finished", {"count": 1})
+    skill.speak_dialog.assert_called_once_with("teaching_finished", {"count": 1}, wait=True)
     spoken = skill.speak.call_args[0][0]
     assert "hypotenuse" in spoken.lower()

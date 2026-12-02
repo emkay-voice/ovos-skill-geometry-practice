@@ -11,6 +11,7 @@ the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
 [![Build](https://github.com/emkay-voice/ovos-skill-geometry-practice/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-geometry-practice/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-geometry-practice.svg)](https://pypi.org/project/ovos-skill-geometry-practice/)
 
+- [On a screen](#on-a-screen)
 - [Depends on ovos-skill-geometry](#depends-on-ovos-skill-geometry)
 - [Quiz](#quiz)
 - [Teach-then-practice](#teach-then-practice)
@@ -18,6 +19,24 @@ the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
 - [Usage](#usage)
 - [Install](#install)
 - [Development](#development)
+
+## On a screen
+
+On a device with a screen - Emkay, a Mark II, any OVOS with a GUI - the
+quiz shows what it asks: the figure with its measures and what is asked
+coloured blue, the three definitions to choose between, a dot per question
+(green right, red wrong), the answer worked out in numbers ("7 × 4 = 28")
+and the score at the end. Teaching shows every term or shape as it is
+explained. Without a screen it is the same quiz by voice.
+
+<p align="center"><img src="docs/screens.svg" width="900" alt="Six quiz screens: a blue rectangle with sides 7 and 4 and a question mark; a right triangle with legs 6 and 8, hypotenuse 10 and the sum worked out; a definition question with the right answer green and the wrong pick red; a cylinder to name; Pythagoras' theorem with the squares on the sides; the score 4 / 5."></p>
+
+One quiz needs the screen: `"quiz me on figures"` shows a shape (a
+rhombus, a cone, a hexagon...) and you say what it is called.
+
+The pictures are drawn by the skill (`screen.py`, and the figures from
+ovos-skill-geometry's `figures.py`) and shown on OVOS' own image page, so
+nothing is fetched. Turn them off with the `show_pictures` setting.
 
 ## Depends on ovos-skill-geometry
 
@@ -41,6 +60,8 @@ active.
   tolerance-band grading, since pi makes the answer irrational).
 - `"quiz me on pythagoras"` - 5 hypotenuse questions mixing known
   Pythagorean triples (exact) and arbitrary legs (tolerance-band).
+- `"quiz me on figures"` - only on a screen: 5 shapes shown one at a
+  time, and you say what each is called ("it's a rhombus").
 
 ## Teach-then-practice
 
@@ -79,6 +100,7 @@ reasoning and how it's distinct from the float-representation
 "quiz me on geometry terms"
 "quiz me on area and perimeter"
 "quiz me on pythagoras"
+"quiz me on figures"                 (needs a screen)
 "teach me about terms"
 "teach me pythagoras' theorem"
 "quiz me on what you taught me"

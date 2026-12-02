@@ -65,6 +65,9 @@ from ovos_skill_geometry import (
     format_number,
     parse_number,
 )
+from ovos_skill_geometry.figures import figure, equation, has_figure
+
+from .screen import QuizScreen, choices, text, BLUE, GREEN, WHITE
 
 NUM_QUIZ_QUESTIONS = 5
 TOLERANCE_PERCENT = 0.02  # 2% - see DEVELOPMENT.md for why this exists at all
@@ -172,6 +175,14 @@ def generate_pythagoras_question():
     return leg_a, leg_b, pythagorean_hypotenuse(leg_a, leg_b), False
 
 
+def generate_figure_questions(count):
+    """`count` different shapes (2D and 3D) for the "what is this figure
+    called" quiz - only shapes, since a term (radius, area) is a part of a
+    figure, not a figure of its own."""
+    shapes = [k for k, cat in GLOSSARY.items() if cat in ("shape2d", "shape3d") and has_figure(k)]
+    return random.sample(shapes, min(count, len(shapes)))
+
+
 # ---------------------------------------------------------------
 # Category resolution for teach mode - hand-authored (only 3
 # categories), not sourced anywhere - see ovos-skill-geometry's
@@ -268,6 +279,9 @@ def stoppable(handler):
             self.log.info(f"no answer, ending in session {sid}")
             self.speak_dialog("quiz_no_answer")
         finally:
+            screen = self.__dict__.get("_screen")
+            if screen is not None:
+                screen.end()
             state["active"].discard(sid)
             state["requested"].discard(sid)
             state["local"].sid = None
@@ -338,11 +352,59 @@ class GeometryPractice(OVOSSkill):
     def initialize(self):
         self._taught_keys = []  # glossary keys taught this session, plus the sentinel "pythagorean"
 
+    # ------------------------------------------------------------------
+    # The screen (screen.py): the question's figure, the answer, the score.
+    # Every picture is optional - without a screen the quiz is the same.
+    # ------------------------------------------------------------------
+
+    @property
+    def screen(self):
+        return self.__dict__.get("_screen") or QuizScreen()
+
+    def _start_screen(self, total=None):
+        self._screen = QuizScreen(self, total)
+        return self._screen
+
+    @staticmethod
+    def _small_figure(key, x=78, y=98, scale=0.34):
+        body = figure(key)
+        if not body:
+            return ""
+        return f'<g transform="translate({x} {y}) scale({scale}) translate(-200 -190)">{body}</g>'
+
+    def _definition_picture(self, term, choice_keys, picked=None, correct=None):
+        """The term (with its figure, when it has one) and the three
+        definitions to choose between."""
+        fig = self._small_figure(term)
+        name = term_name(term, self.lang)
+        head = fig + (text(150, 108, name, 30, BLUE, "start", "bold") if fig
+                      else text(200, 108, name, 32, BLUE, weight="bold"))
+        options = [term_definition(k, self.lang) or "" for k in choice_keys]
+        return head + choices(options, top=160, picked=picked, correct=correct, size=15)
+
+    def _numeric_picture(self, shape, prop, dims, value=None, ok=None):
+        """The shape with its measures, what is asked coloured blue, and
+        once answered how it is worked out: "5 × 3 = 15"."""
+        if shape == "pythagorean":
+            hyp = "?" if value is None else value
+            body = figure("right_triangle", dims, "hypotenuse", self.lang, hyp=hyp)
+        else:
+            body = figure(shape, dims, prop, self.lang)
+        if value is None:
+            return body + text(200, 375, "?", 40, BLUE, weight="bold")
+        colour = GREEN if ok else WHITE
+        return body + text(200, 375, equation(shape, prop, dims, value, self.lang), 30, colour, weight="bold")
+
+    # ------------------------------------------------------------------
+    # The questions
+    # ------------------------------------------------------------------
+
     def _ask_and_grade_definition(self, key):
-        term, choices, correct_idx = generate_definition_question(key)
-        letters = ["A", "B", "C"][:len(choices)]
+        term, choices_, correct_idx = generate_definition_question(key)
+        letters = ["A", "B", "C"][:len(choices_)]
         options = "; ".join(
-            f"{letter}: {term_definition(k, self.lang)}" for letter, k in zip(letters, choices))
+            f"{letter}: {term_definition(k, self.lang)}" for letter, k in zip(letters, choices_))
+        self.screen.question(self._definition_picture(term, choices_))
         response = self._ask(dialog="quiz_question_definition", data={
             "term": term_name(term, self.lang), "options": options})
         if response is None:
@@ -354,74 +416,148 @@ class GeometryPractice(OVOSSkill):
                 picked = letter
                 break
         correct_letter = letters[correct_idx]
-        if picked == correct_letter:
-            self.speak_dialog("quiz_correct")
+        ok = picked == correct_letter
+        self.screen.answered(self._definition_picture(
+            term, choices_, letters.index(picked) if picked else None, correct_idx), ok)
+        if ok:
+            self.speak_dialog("quiz_correct", wait=True)
             return True
         self.speak_dialog("quiz_incorrect_definition", {
             "letter": correct_letter, "term": term_name(term, self.lang),
-            "definition": term_definition(term, self.lang)})
+            "definition": term_definition(term, self.lang)}, wait=True)
         return False
 
     def _ask_and_grade_area_perimeter(self, shape, prop, dims, correct_value, exact):
         dims_formatted = {k: format_number(v) for k, v in dims.items()}
+        self.screen.question(self._numeric_picture(shape, prop, dims))
         response = self._ask(dialog=SHAPE_PHRASE_DIALOG[shape], data={
             **dims_formatted, "property": term_name(prop, self.lang)})
         if response is None:
             self.speak_dialog("quiz_no_answer")
             return False
-        if grade_numeric_response(response, correct_value, exact, self.lang):
-            self.speak_dialog("quiz_correct")
+        ok = grade_numeric_response(response, correct_value, exact, self.lang)
+        self.screen.answered(self._numeric_picture(shape, prop, dims, correct_value, ok), ok)
+        if ok:
+            self.speak_dialog("quiz_correct", wait=True)
             return True
-        self.speak_dialog("quiz_incorrect_numeric", {"answer": format_number(correct_value)})
+        self.speak_dialog("quiz_incorrect_numeric", {"answer": format_number(correct_value)}, wait=True)
         return False
 
     def _ask_and_grade_pythagoras(self, leg_a, leg_b, hyp, exact):
+        dims = {"leg_a": leg_a, "leg_b": leg_b}
+        self.screen.question(self._numeric_picture("pythagorean", None, dims))
         response = self._ask(dialog="quiz_question_pythagoras", data={
             "leg_a": format_number(leg_a), "leg_b": format_number(leg_b)})
         if response is None:
             self.speak_dialog("quiz_no_answer")
             return False
-        if grade_numeric_response(response, hyp, exact, self.lang):
-            self.speak_dialog("quiz_correct")
+        ok = grade_numeric_response(response, hyp, exact, self.lang)
+        self.screen.answered(self._numeric_picture("pythagorean", None, dims, hyp, ok), ok)
+        if ok:
+            self.speak_dialog("quiz_correct", wait=True)
             return True
-        self.speak_dialog("quiz_incorrect_numeric", {"answer": format_number(hyp)})
+        self.speak_dialog("quiz_incorrect_numeric", {"answer": format_number(hyp)}, wait=True)
         return False
 
+    def _shape_answer(self, response):
+        """The glossary key named somewhere in an answer ("it's a rhombus",
+        "en rombe"): the longest run of words that is a known name."""
+        words = (response or "").lower().replace("?", "").replace(".", "").split()
+        for size in range(len(words), 0, -1):
+            for i in range(len(words) - size + 1):
+                key = resolve_term(" ".join(words[i:i + size]), self.lang)
+                if key:
+                    return key
+        return None
+
+    def _figure_picture(self, key, answer=None, ok=None):
+        body = figure(key)
+        if answer is None:
+            return body + text(200, 375, "?", 40, BLUE, weight="bold")
+        return body + text(200, 375, term_name(key, self.lang), 30, GREEN if ok else WHITE, weight="bold")
+
+    def _ask_and_grade_figure(self, key):
+        """A figure on the screen: what is it called?"""
+        self.screen.question(self._figure_picture(key))
+        response = self._ask(dialog="quiz_question_figure")
+        if response is None:
+            self.speak_dialog("quiz_no_answer")
+            return False
+        answer = self._shape_answer(response)
+        ok = answer == key
+        self.screen.answered(self._figure_picture(key, answer, ok), ok)
+        if ok:
+            self.speak_dialog("quiz_correct", wait=True)
+            return True
+        self.speak_dialog("quiz_incorrect_figure", {"shape": term_name(key, self.lang)}, wait=True)
+        return False
+
+    def _finish(self, correct_count, total):
+        self.screen.finish(correct_count, total)
+        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": total})
 
     @intent_handler("quiz_terms.intent")
     @stoppable
     def handle_quiz_terms(self, message):
+        self._start_screen(NUM_QUIZ_QUESTIONS)
         correct_count = 0
         for _ in range(NUM_QUIZ_QUESTIONS):
             if self._ask_and_grade_definition(None):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": NUM_QUIZ_QUESTIONS})
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
 
     @intent_handler("quiz_area_perimeter.intent")
     @stoppable
     def handle_quiz_area_perimeter(self, message):
+        self._start_screen(NUM_QUIZ_QUESTIONS)
         correct_count = 0
         for _ in range(NUM_QUIZ_QUESTIONS):
             shape, prop, dims, value, exact = generate_area_perimeter_question()
             if self._ask_and_grade_area_perimeter(shape, prop, dims, value, exact):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": NUM_QUIZ_QUESTIONS})
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
 
     @intent_handler("quiz_pythagoras.intent")
     @stoppable
     def handle_quiz_pythagoras(self, message):
+        self._start_screen(NUM_QUIZ_QUESTIONS)
         correct_count = 0
         for _ in range(NUM_QUIZ_QUESTIONS):
             leg_a, leg_b, hyp, exact = generate_pythagoras_question()
             if self._ask_and_grade_pythagoras(leg_a, leg_b, hyp, exact):
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": NUM_QUIZ_QUESTIONS})
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
+
+    @intent_handler("quiz_figures.intent")
+    @stoppable
+    def handle_quiz_figures(self, message):
+        """Only with a screen: a shape is shown, and you say its name."""
+        screen = self._start_screen(NUM_QUIZ_QUESTIONS)
+        if not screen.on:
+            self.speak_dialog("needs_screen")
+            return
+        correct_count = 0
+        for key in generate_figure_questions(NUM_QUIZ_QUESTIONS):
+            if self._ask_and_grade_figure(key):
+                correct_count += 1
+        self._finish(correct_count, NUM_QUIZ_QUESTIONS)
 
 
     # ------------------------------------------------------------------
     # Teach-then-practice (see README "Teach-then-practice" and
     # ovos-skill-math-practice issue #1 for the shared pattern)
     # ------------------------------------------------------------------
+
+    @staticmethod
+    def _example_value(shape, prop):
+        dims = EXAMPLE_DIMS[shape]
+        if shape == "rectangle":
+            return rectangle_area(**dims) if prop == "area" else rectangle_perimeter(**dims)
+        if shape == "square":
+            return square_area(**dims) if prop == "area" else square_perimeter(**dims)
+        if shape == "triangle":
+            return triangle_area(**dims)
+        return circle_area(**dims) if prop == "area" else circle_circumference(**dims)
 
     def _worked_example_text(self, shape, prop):
         """Reuses ovos-skill-geometry's own answer-dialog WORDING
@@ -431,18 +567,34 @@ class GeometryPractice(OVOSSkill):
         example should ('the area of a rectangle with length 5 and
         width 3 is 15'), no separate example-phrasing needed."""
         dims = EXAMPLE_DIMS[shape]
-        if shape == "rectangle":
-            value = rectangle_area(**dims) if prop == "area" else rectangle_perimeter(**dims)
-        elif shape == "square":
-            value = square_area(**dims) if prop == "area" else square_perimeter(**dims)
-        elif shape == "triangle":
-            value = triangle_area(**dims)
-        else:
-            value = circle_area(**dims) if prop == "area" else circle_circumference(**dims)
+        value = self._example_value(shape, prop)
         data = {k: format_number(v) for k, v in dims.items()}
         data[prop] = format_number(value)
         dialog_name = WORKED_EXAMPLE_DIALOG[(shape, prop)]
         return self.resources.load_dialog_file(dialog_name, data)[0]
+
+    def _teach_picture(self, key, number=None, total=None):
+        """What is being taught: its name on top, its figure - for a shape
+        with formulas drawn with the worked example's measures - and the
+        worked examples in numbers underneath."""
+        props = FORMULA_PROPERTIES.get(key, []) if key in EXAMPLE_DIMS else []
+        if key == "_pythagorean":
+            body = figure("pythagorean", {"leg_a": 3, "leg_b": 4}, lang=self.lang, hyp=5)
+            lines = ["9 + 16 = 25"]
+            head = text(200, 44, "a² + b² = c²", 34, BLUE, weight="bold")
+        else:
+            dims = EXAMPLE_DIMS.get(key) if props else None
+            body = figure(key, dims, props[0] if props else None, self.lang)
+            lines = [equation(key, prop, EXAMPLE_DIMS[key], self._example_value(key, prop), self.lang)
+                     for prop in props]
+            head = text(200, 44, term_name(key, self.lang), 34, BLUE, weight="bold")
+        scale = 0.78 if lines else 0.9
+        out = head + f'<g transform="translate(200 {200 if lines else 215}) scale({scale}) translate(-200 -190)">{body}</g>'
+        for i, ln in enumerate(lines[-2:]):
+            out += text(200, 360 + i * 32 - (16 if len(lines) == 1 else 0), ln, 26, WHITE)
+        if number and total and total > 1:
+            out += text(16, 30, f"{number}/{total}", 20, "#888", "start")
+        return out
 
     def _teach_terms(self, keys):
         self._taught_keys = []
@@ -456,6 +608,7 @@ class GeometryPractice(OVOSSkill):
                     "formula": formula})[0])
                 parts.append(self._worked_example_text(key, prop))
             rendered = " ".join(parts)
+            self.screen.show(self._teach_picture(key, idx + 1, len(keys)), dots=False)
             self.speak(rendered, wait=True)
             self._taught_keys.append(key)
 
@@ -465,7 +618,7 @@ class GeometryPractice(OVOSSkill):
             if response and self.voc_match(response, "repeat"):
                 self.speak(rendered, wait=True)
 
-        self.speak_dialog("teaching_finished", {"count": len(self._taught_keys)})
+        self.speak_dialog("teaching_finished", {"count": len(self._taught_keys)}, wait=True)
 
     @intent_handler("teach_me.intent")
     @stoppable
@@ -476,6 +629,7 @@ class GeometryPractice(OVOSSkill):
             self.speak_dialog("category_not_understood", {"category": category_raw or ""})
             return
         keys = [k for k, cat in GLOSSARY.items() if cat == category]
+        self._start_screen()
         self._teach_terms(keys)
 
     @intent_handler("teach_pythagoras.intent")
@@ -486,9 +640,10 @@ class GeometryPractice(OVOSSkill):
         example = self.resources.load_dialog_file("teach_example_pythagoras", {
             "leg_a": a, "leg_b": b, "hypotenuse": c})[0]
         rendered = self.resources.load_dialog_file("teach_pythagoras", {"formula": formula})[0] + " " + example
+        self._start_screen().show(self._teach_picture("_pythagorean"), dots=False)
         self.speak(rendered, wait=True)
         self._taught_keys = ["_pythagorean"]
-        self.speak_dialog("teaching_finished", {"count": 1})
+        self.speak_dialog("teaching_finished", {"count": 1}, wait=True)
 
     @intent_handler("quiz_taught.intent")
     @stoppable
@@ -503,6 +658,7 @@ class GeometryPractice(OVOSSkill):
             return
         correct_count = 0
         total = len(self._taught_keys)
+        self._start_screen(total)
         for key in self._taught_keys:
             if key == "_pythagorean":
                 leg_a, leg_b, hyp, exact = generate_pythagoras_question()
@@ -533,4 +689,4 @@ class GeometryPractice(OVOSSkill):
                 ok = self._ask_and_grade_definition(key)
             if ok:
                 correct_count += 1
-        self.speak_dialog("quiz_finished", {"correct": correct_count, "total": total})
+        self._finish(correct_count, total)
