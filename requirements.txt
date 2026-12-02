@@ -1,1 +1,0 @@
-ovos-skill-geometry>=0.0.1

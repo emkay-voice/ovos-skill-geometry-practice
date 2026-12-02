@@ -4,8 +4,8 @@
 
 Two quiz types plus teach-then-practice. All glossary/formula/
 computation data comes from
-[ovos-skill-geometry](https://github.com/andlo/ovos-skill-geometry)
-(a `requirements.txt` dependency) - `GLOSSARY`, `resolve_term()`,
+[ovos-skill-geometry](https://github.com/emkay-voice/ovos-skill-geometry)
+(a `pyproject.toml` dependency) - `GLOSSARY`, `resolve_term()`,
 `rectangle_area()`, `pythagorean_hypotenuse()`, `PYTHAGOREAN_TRIPLES`,
 `format_number()`, `parse_number()`, etc, imported directly rather
 than duplicated. See that package's own DEVELOPMENT.md for the data
@@ -83,11 +83,10 @@ always gets a definition question. Reuses the exact same
 
 ## Setup
 ```bash
-git clone https://github.com/andlo/ovos-skill-geometry-practice.git
+git clone https://github.com/emkay-voice/ovos-skill-geometry-practice.git
 cd ovos-skill-geometry-practice
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e .
-pip install -r requirements-test.txt
+pip install -e ".[test]"
 ```
 
 ## Running tests
@@ -105,14 +104,20 @@ teach/quiz flow, en-us locale.
 
 ## Versioning and releasing
 
-Same convention as the rest of this project family - see
-`ovos-skill-geography-practice`'s DEVELOPMENT.md for the exact steps
-(tag-triggered PyPI publish via trusted publishing OIDC, needs a
-one-time per-package browser setup before the first release).
+The version is `version` in `pyproject.toml` (PEP 440: `0.1.0a1`, `0.1.0`).
+Pushing a tag `vX.Y.Z` that matches it runs the tests, builds the wheel,
+publishes it to PyPI (trusted publishing) and makes a GitHub release with the
+commits since the previous tag - see `.github/workflows/publish.yml`.
+
+```bash
+git commit -am "0.1.0a2"
+git tag v0.1.0a2
+git push && git push --tags
+```
 
 ## Style / conventions
 
-- License: GPL-3.0-or-later.
+- License: Apache-2.0.
 - `locale/<lang-code>/` layout, `skill.json` inside each locale
   folder.
 - Present design changes for review before implementing.

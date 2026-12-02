@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-skill-geometry-practice"
+version = "0.1.0a1"
+description = "Geometry practice - quizzes and teach-then-practice for glossary terms, formulas, and Pythagoras' theorem. Fully offline."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "emkay", "geometry", "education", "math", "quiz"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Education",
+]
+dependencies = [
+    "ovos-workshop>=0.0.15,<10.0.0",
+    "ovos-skill-geometry>=0.0.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-skill-geometry-practice"
+Issues = "https://github.com/emkay-voice/ovos-skill-geometry-practice/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png"
+
+[project.entry-points."opm.skill"]
+"ovos-skill-geometry-practice.emkay-voice" = "ovos_skill_geometry_practice:GeometryPractice"
+
+[tool.setuptools]
+packages = ["ovos_skill_geometry_practice"]
+
+[tool.setuptools.package-dir]
+ovos_skill_geometry_practice = ""
+
+[tool.setuptools.package-data]
+ovos_skill_geometry_practice = ["locale/**/*", "*.json", "*.png", "*.svg"]

@@ -5,7 +5,10 @@ recognition, area/perimeter/circumference calculation, and
 Pythagoras' theorem. Fully offline, available in English, Danish,
 German, French, and Spanish.
 
-[![Tests](https://github.com/andlo/ovos-skill-geometry-practice/actions/workflows/test.yml/badge.svg)](https://github.com/andlo/ovos-skill-geometry-practice/actions/workflows/test.yml)
+It is made for [Emkay](https://github.com/emkay-voice/emkay), OpenVoiceOS in
+the browser, and works on any [OpenVoiceOS](https://openvoiceos.org).
+
+[![Build](https://github.com/emkay-voice/ovos-skill-geometry-practice/actions/workflows/publish.yml/badge.svg)](https://github.com/emkay-voice/ovos-skill-geometry-practice/actions/workflows/publish.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ovos-skill-geometry-practice.svg)](https://pypi.org/project/ovos-skill-geometry-practice/)
 
 - [Depends on ovos-skill-geometry](#depends-on-ovos-skill-geometry)
@@ -18,7 +21,7 @@ German, French, and Spanish.
 
 ## Depends on ovos-skill-geometry
 
-[ovos-skill-geometry](https://github.com/andlo/ovos-skill-geometry)
+[ovos-skill-geometry](https://github.com/emkay-voice/ovos-skill-geometry)
 is a utility skill providing the glossary, formulas, and computation
 functions this package quizzes on - the same relationship
 `ovos-skill-geography-practice` has with `ovos-skill-geography`.
@@ -42,8 +45,8 @@ active.
 ## Teach-then-practice
 
 The shared pattern from
-[ovos-skill-math-practice](https://github.com/andlo/ovos-skill-math-practice)
-(see its [issue #1](https://github.com/andlo/ovos-skill-math-practice/issues/1)):
+[ovos-skill-math-practice](https://github.com/emkay-voice/ovos-skill-math-practice)
+(see its [issue #1](https://github.com/emkay-voice/ovos-skill-math-practice/issues/1)):
 
 - `"teach me about terms"` / `"teach me about 2d shapes"` / `"teach
   me about 3d shapes"` - recites each entry's definition, and for
@@ -103,3 +106,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Tags
 #geometry #math #education #quiz #pythagoras
+
+## Licence
+
+Apache-2.0

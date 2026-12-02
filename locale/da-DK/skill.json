@@ -1,10 +1,10 @@
 {
-  "skill_id": "ovos-skill-geometry-practice.andlo",
-  "source": "https://github.com/andlo/ovos-skill-geometry-practice",
+  "skill_id": "ovos-skill-geometry-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-geometry-practice",
   "package_name": "ovos-skill-geometry-practice",
   "pip_spec": "ovos-skill-geometry-practice",
-  "license": "GPL-3.0-or-later",
-  "author": "andlo",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
   "name": "Geometritræning",
   "description": "Geometritræning - quizzer og undervisning i begreber, formler og pythagoras' sætning. Fuldstændig offline.",
   "examples": [
@@ -18,7 +18,8 @@
     "geometri",
     "uddannelse",
     "matematik",
-    "quiz"
+    "quiz",
+    "emkay"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-geometry-practice/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png"
 }
