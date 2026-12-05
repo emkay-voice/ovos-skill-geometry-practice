@@ -13,7 +13,8 @@
 # limitations under the License.
 
 """The skill's texts in Emkay's further languages - Italian, Dutch,
-Portuguese (Brazil and Portugal), Catalan, Galician and Basque - written
+Portuguese (Brazil and Portugal), Catalan, Galician, Basque, Swedish and
+Norwegian Bokmål - written
 into locale/ next to the five the skill was made with.
 
     python tools/translations.py [path to ovos-skill-geometry]
@@ -294,6 +295,89 @@ T["eu-ES"] = {
                "description": "Geometria praktikatu - terminoen, formulen eta Pitagorasen teoremaren galdetegiak eta ikasgaiak, irudiak pantailan. Konexiorik gabe.",
                "examples": ["egin geometriako terminoen galdetegi bat", "egin pitagorasen galdetegi bat",
                             "egin irudien galdetegi bat", "irakatsi terminoak"]},
+}
+
+
+T["sv-SE"] = {
+    "category_not_understood.dialog": ["jag känner inte till någon kategori som heter {category} - prova begrepp, 2d former eller 3d former"],
+    "choice_a.voc": ["a", "svar a", "alternativ a"],
+    "choice_b.voc": ["b", "be", "svar b", "alternativ b"],
+    "choice_c.voc": ["c", "se", "svar c", "alternativ c"],
+    "continue_teaching_prompt.dialog": ["säg upprepa för att höra den igen, eller säg något annat för att fortsätta"],
+    "needs_screen.dialog": ["den frågesporten behöver en skärm att visa figurerna på, och här har jag ingen. Prova frågesporten om geometribegrepp i stället."],
+    "nothing_taught_yet.dialog": ["jag har inte lärt dig något än den här gången - prova lär mig om begrepp först"],
+    "quiz_area_perimeter.intent": ["förhör mig på area och omkrets", "förhör mig på figurberäkningar"],
+    "quiz_correct.dialog": ["det stämmer", "rätt"],
+    "quiz_figures.intent": ["förhör mig på figurer", "förhör mig på att känna igen figurer", "visa mig figurer och låt mig säga vad de heter", "namnge figurerna"],
+    "quiz_finished.dialog": ["du hade {correct} av {total} rätt"],
+    "quiz_incorrect_definition.dialog": ["inte riktigt - rätt svar var {letter}: {term} är {definition}"],
+    "quiz_incorrect_figure.dialog": ["inte riktigt, rätt svar är {shape}", "nej, den här heter {shape}"],
+    "quiz_incorrect_numeric.dialog": ["det uppfattade jag inte riktigt, rätt svar var {answer}"],
+    "quiz_no_answer.dialog": ["jag hörde inget svar"],
+    "quiz_pythagoras.intent": ["förhör mig på pythagoras", "förhör mig på pythagoras sats"],
+    "quiz_question_circle.dialog": ["för en cirkel med radien {radius}, vad är {property}"],
+    "quiz_question_definition.dialog": ["vilken av dessa är definitionen av {term}? {options}"],
+    "quiz_question_figure.dialog": ["vad heter den här figuren?", "vad kallas den här formen?", "vilken figur är det här?"],
+    "quiz_question_pythagoras.dialog": ["en rätvinklig triangel har kateterna {leg_a} och {leg_b} - hur lång är hypotenusan"],
+    "quiz_question_rectangle.dialog": ["för en rektangel med längden {length} och bredden {width}, vad är {property}"],
+    "quiz_question_square.dialog": ["för en kvadrat med sidan {side}, vad är {property}"],
+    "quiz_question_triangle.dialog": ["för en triangel med basen {base} och höjden {height}, vad är {property}"],
+    "quiz_taught.intent": ["förhör mig på det du lärde mig", "förhör mig på det jag just lärde mig"],
+    "quiz_terms.intent": ["förhör mig på geometribegrepp", "förhör mig på former"],
+    "repeat.voc": ["upprepa", "igen", "säg det igen", "en gång till"],
+    "teach_definition.dialog": ["{term} är {definition}"],
+    "teach_example_pythagoras.dialog": ["till exempel har en rätvinklig triangel med kateterna {leg_a} och {leg_b} en hypotenusa på {hypotenuse}"],
+    "teach_formula.dialog": ["{property} för en {shape} är {formula}"],
+    "teaching_finished.dialog": ["det var {count} saker - säg förhör mig på det du lärde mig för att öva på dem"],
+    "teach_me.intent": ["lär mig om {category}", "lär mig geometri {category}"],
+    "teach_pythagoras.dialog": ["pythagoras sats säger att {formula}"],
+    "teach_pythagoras.intent": ["lär mig pythagoras sats", "lär mig om pythagoras"],
+    "_categories": {"term": "begrepp", "shape2d": "2d former", "shape3d": "3d former"},
+    "_skill": {"name": "Geometriövning",
+               "description": "Geometriövning - frågesporter och lektioner om begrepp, formler och pythagoras sats, med figurerna på skärmen. Helt offline.",
+               "examples": ["förhör mig på geometribegrepp", "förhör mig på area och omkrets",
+                            "förhör mig på pythagoras", "förhör mig på figurer", "lär mig om begrepp"]},
+}
+
+T["nb-NO"] = {
+    "category_not_understood.dialog": ["jeg kjenner ikke en kategori som heter {category} - prøv begreper, 2d former eller 3d former"],
+    "choice_a.voc": ["a", "svar a", "alternativ a"],
+    "choice_b.voc": ["b", "be", "svar b", "alternativ b"],
+    "choice_c.voc": ["c", "se", "svar c", "alternativ c"],
+    "continue_teaching_prompt.dialog": ["si gjenta for å høre den igjen, eller si noe annet for å fortsette"],
+    "needs_screen.dialog": ["den quizen trenger en skjerm å vise figurene på, og her har jeg ingen. Prøv quizen om geometribegreper i stedet."],
+    "nothing_taught_yet.dialog": ["jeg har ikke lært deg noe ennå denne gangen - prøv lær meg om begreper først"],
+    "quiz_area_perimeter.intent": ["quiz meg i areal og omkrets", "quiz meg i figurutregninger"],
+    "quiz_correct.dialog": ["det stemmer", "riktig"],
+    "quiz_figures.intent": ["quiz meg i figurer", "quiz meg i å kjenne igjen figurer", "vis meg figurer og la meg si hva de heter", "navngi figurene"],
+    "quiz_finished.dialog": ["du fikk {correct} av {total}"],
+    "quiz_incorrect_definition.dialog": ["ikke helt - det riktige svaret var {letter}: {term} er {definition}"],
+    "quiz_incorrect_figure.dialog": ["ikke helt, det riktige svaret er {shape}", "nei, denne heter {shape}"],
+    "quiz_incorrect_numeric.dialog": ["det fikk jeg ikke helt med meg, det riktige svaret var {answer}"],
+    "quiz_no_answer.dialog": ["jeg hørte ikke noe svar"],
+    "quiz_pythagoras.intent": ["quiz meg i pytagoras", "quiz meg i pytagoras' setning"],
+    "quiz_question_circle.dialog": ["for en sirkel med radius {radius}, hva er {property}"],
+    "quiz_question_definition.dialog": ["hvilken av disse er definisjonen på {term}? {options}"],
+    "quiz_question_figure.dialog": ["hva heter denne figuren?", "hva kalles denne formen?", "hvilken figur er dette?"],
+    "quiz_question_pythagoras.dialog": ["en rettvinklet trekant har katetene {leg_a} og {leg_b} - hva er hypotenusen"],
+    "quiz_question_rectangle.dialog": ["for et rektangel med lengden {length} og bredden {width}, hva er {property}"],
+    "quiz_question_square.dialog": ["for et kvadrat med siden {side}, hva er {property}"],
+    "quiz_question_triangle.dialog": ["for en trekant med grunnlinjen {base} og høyden {height}, hva er {property}"],
+    "quiz_taught.intent": ["quiz meg i det du lærte meg", "quiz meg i det jeg nettopp lærte"],
+    "quiz_terms.intent": ["quiz meg i geometribegreper", "quiz meg i former"],
+    "repeat.voc": ["gjenta", "igjen", "si det igjen", "en gang til"],
+    "teach_definition.dialog": ["{term} er {definition}"],
+    "teach_example_pythagoras.dialog": ["for eksempel har en rettvinklet trekant med katetene {leg_a} og {leg_b} en hypotenus på {hypotenuse}"],
+    "teach_formula.dialog": ["{property} av en {shape} er {formula}"],
+    "teaching_finished.dialog": ["det var {count} ting - si quiz meg i det du lærte meg for å øve på dem"],
+    "teach_me.intent": ["lær meg om {category}", "lær meg geometri {category}"],
+    "teach_pythagoras.dialog": ["pytagoras' setning sier at {formula}"],
+    "teach_pythagoras.intent": ["lær meg pytagoras' setning", "lær meg om pytagoras"],
+    "_categories": {"term": "begreper", "shape2d": "2d former", "shape3d": "3d former"},
+    "_skill": {"name": "Geometriøving",
+               "description": "Geometriøving - quizer og undervisning i begreper, formler og pytagoras' setning, med figurene på skjermen. Helt offline.",
+               "examples": ["quiz meg i geometribegreper", "quiz meg i areal og omkrets",
+                            "quiz meg i pytagoras", "quiz meg i figurer", "lær meg om begreper"]},
 }
 
 

@@ -1,0 +1,14 @@
+{"utterance": "förhör mig på area och omkrets", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på figurberäkningar", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på figurer", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på att känna igen figurer", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på pythagoras", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på pythagoras sats", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på det du lärde mig", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på det jag just lärde mig", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på geometribegrepp", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms", "machine_generated": true, "needs_manual": true}
+{"utterance": "förhör mig på former", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig om begrepp", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_me", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig geometri begrepp", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_me", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig pythagoras sats", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras", "machine_generated": true, "needs_manual": true}
+{"utterance": "lär mig om pythagoras", "lang": "sv-SE", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras", "machine_generated": true, "needs_manual": true}
