@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-geometry-practice"
-version = "0.1.0"
+version = "0.1.1"
 description = "Geometry practice - quizzes and teach-then-practice for glossary terms, formulas, and Pythagoras' theorem. Fully offline."
 readme = "README.md"
 license = {text = "Apache-2.0"}
