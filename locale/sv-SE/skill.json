@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-geometry-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-geometry-practice",
+  "package_name": "ovos-skill-geometry-practice",
+  "pip_spec": "ovos-skill-geometry-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Geometriövning",
+  "description": "Geometriövning - frågesporter och lektioner om begrepp, formler och pythagoras sats, med figurerna på skärmen. Helt offline.",
+  "examples": [
+    "förhör mig på geometribegrepp",
+    "förhör mig på area och omkrets",
+    "förhör mig på pythagoras",
+    "förhör mig på figurer",
+    "lär mig om begrepp"
+  ],
+  "tags": [
+    "geometry",
+    "education",
+    "math",
+    "quiz",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png"
+}

@@ -201,6 +201,8 @@ CATEGORY_NAMES = {
     "ca-es": {"term": "termes", "shape2d": "figures 2d", "shape3d": "figures 3d"},
     "gl-es": {"term": "termos", "shape2d": "figuras 2d", "shape3d": "figuras 3d"},
     "eu-es": {"term": "terminoak", "shape2d": "2d irudiak", "shape3d": "3d irudiak"},
+    "sv-se": {"term": "begrepp", "shape2d": "2d former", "shape3d": "3d former"},
+    "nb-no": {"term": "begreper", "shape2d": "2d former", "shape3d": "3d former"},
 }
 CATEGORY_NAME_TO_KEY = {
     lang: {name.strip().lower(): key for key, name in names.items()}

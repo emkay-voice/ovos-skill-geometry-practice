@@ -1,0 +1,14 @@
+{"utterance": "quiz meg i areal og omkrets", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i figurutregninger", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i figurer", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i å kjenne igjen figurer", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i pytagoras", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i pytagoras' setning", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i det du lærte meg", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i det jeg nettopp lærte", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i geometribegreper", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms", "machine_generated": true, "needs_manual": true}
+{"utterance": "quiz meg i former", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms", "machine_generated": true, "needs_manual": true}
+{"utterance": "lær meg om begreper", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_me", "machine_generated": true, "needs_manual": true}
+{"utterance": "lær meg geometri begreper", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_me", "machine_generated": true, "needs_manual": true}
+{"utterance": "lær meg pytagoras' setning", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras", "machine_generated": true, "needs_manual": true}
+{"utterance": "lær meg om pytagoras", "lang": "nb-NO", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras", "machine_generated": true, "needs_manual": true}

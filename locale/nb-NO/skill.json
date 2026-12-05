@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-geometry-practice.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-geometry-practice",
+  "package_name": "ovos-skill-geometry-practice",
+  "pip_spec": "ovos-skill-geometry-practice",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Geometriøving",
+  "description": "Geometriøving - quizer og undervisning i begreper, formler og pytagoras' setning, med figurene på skjermen. Helt offline.",
+  "examples": [
+    "quiz meg i geometribegreper",
+    "quiz meg i areal og omkrets",
+    "quiz meg i pytagoras",
+    "quiz meg i figurer",
+    "lær meg om begreper"
+  ],
+  "tags": [
+    "geometry",
+    "education",
+    "math",
+    "quiz",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png"
+}
