@@ -54,7 +54,7 @@ def pictures(gui):
 def test_area_quiz_shows_question_answer_and_score(skill, gui, monkeypatch):
     monkeypatch.setattr("ovos_skill_geometry_practice.generate_area_perimeter_question",
                         lambda: ("rectangle", "area", {"length": 5, "width": 3}, 15, True))
-    skill.get_response = MagicMock(return_value="15")
+    skill.listen_for_answer = MagicMock(return_value="15")
     skill.handle_quiz_area_perimeter(_msg())
     shown = pictures(gui)
     assert len(shown) == 11  # five questions, five answers, the score
@@ -68,7 +68,7 @@ def test_area_quiz_shows_question_answer_and_score(skill, gui, monkeypatch):
 def test_a_wrong_answer_is_red_and_the_right_one_shown(skill, gui, monkeypatch):
     monkeypatch.setattr("ovos_skill_geometry_practice.generate_pythagoras_question",
                         lambda: (3, 4, 5, True))
-    skill.get_response = MagicMock(return_value="7")
+    skill.listen_for_answer = MagicMock(return_value="7")
     skill.handle_quiz_pythagoras(_msg())
     shown = pictures(gui)
     assert "√(3² + 4²) = 5" in shown[1]
@@ -77,7 +77,7 @@ def test_a_wrong_answer_is_red_and_the_right_one_shown(skill, gui, monkeypatch):
 
 
 def test_definition_quiz_shows_the_three_choices(skill, gui):
-    skill.get_response = MagicMock(return_value="a")
+    skill.listen_for_answer = MagicMock(return_value="a")
     skill.voc_match = MagicMock(side_effect=lambda u, v: v == "choice_a")
     skill.handle_quiz_terms(_msg())
     first = pictures(gui)[0]
@@ -91,17 +91,17 @@ def test_figure_quiz_needs_a_screen(skill, monkeypatch):
     monkeypatch.setattr(type(skill), "gui", gui, raising=False)
     monkeypatch.setattr(type(skill), "settings", {}, raising=False)
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock()
+    skill.listen_for_answer = MagicMock()
     skill.handle_quiz_figures(_msg())
     skill.speak_dialog.assert_called_once_with("needs_screen")
-    skill.get_response.assert_not_called()
+    skill.listen_for_answer.assert_not_called()
 
 
 def test_figure_quiz_takes_the_name_out_of_a_sentence(skill, gui, monkeypatch):
     monkeypatch.setattr("ovos_skill_geometry_practice.generate_figure_questions",
                         lambda n: ["rhombus", "cube", "cylinder", "hexagon", "cone"])
     answers = iter(["it's a rhombus", "a cube", "cylinder I think", "a pentagon", "cone"])
-    skill.get_response = MagicMock(side_effect=lambda *a, **k: next(answers))
+    skill.listen_for_answer = MagicMock(side_effect=lambda *a, **k: next(answers))
     skill.handle_quiz_figures(_msg())
     final = skill.speak_dialog.call_args_list[-1]
     assert final.args == ("quiz_finished", {"correct": 4, "total": 5})
@@ -109,7 +109,7 @@ def test_figure_quiz_takes_the_name_out_of_a_sentence(skill, gui, monkeypatch):
 
 
 def test_teaching_shows_each_term(skill, gui):
-    skill.get_response = MagicMock(return_value="next")
+    skill.listen_for_answer = MagicMock(return_value="next")
     skill.voc_match = MagicMock(return_value=False)
     skill.handle_teach_me(_msg(category="2d shapes"))
     shown = pictures(gui)
@@ -123,10 +123,10 @@ def test_nothing_is_shown_with_pictures_turned_off(skill, monkeypatch):
     monkeypatch.setattr(type(skill), "gui", gui, raising=False)
     monkeypatch.setattr(type(skill), "settings", {"show_pictures": False}, raising=False)
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="15")
+    skill.listen_for_answer = MagicMock(return_value="15")
     skill.handle_quiz_area_perimeter(_msg())
     gui.show_page.assert_not_called()
-    assert skill.get_response.call_count == 5
+    assert skill.listen_for_answer.call_count == 5
 
 
 def test_long_definitions_are_wrapped_not_cut_off():

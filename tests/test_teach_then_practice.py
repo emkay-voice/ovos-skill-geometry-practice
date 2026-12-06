@@ -25,7 +25,7 @@ def _msg(**data):
 def test_teach_me_terms_teaches_all_ten_terms(skill):
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="ok")
+    skill.listen_for_answer = MagicMock(return_value="ok")
     skill.voc_match = MagicMock(return_value=False)
     skill.handle_teach_me(_msg(category="terms"))
     assert len(skill._taught_keys) == 10
@@ -37,7 +37,7 @@ def test_teach_me_terms_teaches_all_ten_terms(skill):
 def test_teach_me_2d_shapes_includes_formula_for_rectangle(skill):
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(return_value="ok")
+    skill.listen_for_answer = MagicMock(return_value="ok")
     skill.voc_match = MagicMock(return_value=False)
     skill.handle_teach_me(_msg(category="2d shapes"))
     assert "rectangle" in skill._taught_keys
@@ -59,7 +59,7 @@ def test_teach_me_unrecognized_category(skill):
 def test_teach_me_repeat_flow(skill):
     skill.speak = MagicMock()
     skill.speak_dialog = MagicMock()
-    skill.get_response = MagicMock(side_effect=["repeat"] + ["ok"] * 20)
+    skill.listen_for_answer = MagicMock(side_effect=["repeat"] + ["ok"] * 20)
     skill.voc_match = MagicMock(side_effect=lambda u, v: v == "repeat" and u == "repeat")
     skill.handle_teach_me(_msg(category="terms"))
     # 10 terms taught, first one repeated once = 11 speak() calls
