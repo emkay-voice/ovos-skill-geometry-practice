@@ -115,6 +115,12 @@ reasoning and how it's distinct from the float-representation
 "enséñame sobre términos"            (Spanish)
 ```
 
+## Time to think
+
+An answer is heard without the wake word (`answer_seconds`, 30 seconds),
+however long you think – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening). After a quiet while it says "take your time", then "are you
+still there?".
+
 ## Install
 ```bash
 pip install ovos-skill-geometry-practice
