@@ -1,0 +1,14 @@
+{"utterance": "egin galdetegi bat azalerari eta perimetroari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter.intent", "machine_generated": true}
+{"utterance": "galdetu azalerari eta perimetroari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter.intent", "machine_generated": true}
+{"utterance": "egin irudien galdetegi bat", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "erakutsi irudiak eta utzi izena esaten", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "irudien galdetegia", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "egin pitagorasen galdetegi bat", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras.intent", "machine_generated": true}
+{"utterance": "galdetu pitagorasen teoremari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras.intent", "machine_generated": true}
+{"utterance": "galdetu irakatsi didazunari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "egin galdetegi bat ikasi berri dudanari buruz", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "egin geometriako terminoen galdetegi bat", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms.intent", "machine_generated": true}
+{"utterance": "galdetu formei buruz", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms.intent", "machine_generated": true}
+{"utterance": "irakatsi terminoak", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_me.intent", "machine_generated": true}
+{"utterance": "irakatsi pitagorasen teorema", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras.intent", "machine_generated": true}
+{"utterance": "irakatsi pitagorasi buruz", "lang": "eu-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras.intent", "machine_generated": true}

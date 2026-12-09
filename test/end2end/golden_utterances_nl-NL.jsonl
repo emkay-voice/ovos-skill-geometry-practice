@@ -1,0 +1,14 @@
+{"utterance": "overhoor me over oppervlakte en omtrek", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter.intent", "machine_generated": true}
+{"utterance": "quiz me over oppervlakte en omtrek", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter.intent", "machine_generated": true}
+{"utterance": "quiz me over figuren", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "laat me figuren zien en laat me ze benoemen", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "figurenquiz", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "overhoor me over pythagoras", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras.intent", "machine_generated": true}
+{"utterance": "quiz me over de stelling van pythagoras", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras.intent", "machine_generated": true}
+{"utterance": "overhoor me over wat je me geleerd hebt", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "quiz me over wat ik net geleerd heb", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "overhoor me over meetkundige begrippen", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms.intent", "machine_generated": true}
+{"utterance": "quiz me over vormen", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms.intent", "machine_generated": true}
+{"utterance": "leer me begrippen", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_me.intent", "machine_generated": true}
+{"utterance": "leer me de stelling van pythagoras", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras.intent", "machine_generated": true}
+{"utterance": "leer me over pythagoras", "lang": "nl-NL", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras.intent", "machine_generated": true}

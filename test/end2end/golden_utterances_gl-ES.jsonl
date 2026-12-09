@@ -1,0 +1,14 @@
+{"utterance": "faime un cuestionario de área e perímetro", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter.intent", "machine_generated": true}
+{"utterance": "pregúntame sobre área e perímetro", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_area_perimeter.intent", "machine_generated": true}
+{"utterance": "faime un cuestionario de figuras", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "amósame figuras e déixame dicir o nome", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "cuestionario de figuras", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_figures.intent", "machine_generated": true}
+{"utterance": "faime un cuestionario de pitágoras", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras.intent", "machine_generated": true}
+{"utterance": "pregúntame sobre o teorema de pitágoras", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_pythagoras.intent", "machine_generated": true}
+{"utterance": "pregúntame sobre o que me ensinaches", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "faime un cuestionario do que acabo de aprender", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_taught.intent", "machine_generated": true}
+{"utterance": "faime un cuestionario de termos de xeometría", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms.intent", "machine_generated": true}
+{"utterance": "pregúntame sobre formas", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "quiz_terms.intent", "machine_generated": true}
+{"utterance": "ensíname termos", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_me.intent", "machine_generated": true}
+{"utterance": "ensíname o teorema de pitágoras", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras.intent", "machine_generated": true}
+{"utterance": "ensíname pitágoras", "lang": "gl-ES", "skill_id": "ovos-skill-geometry-practice.emkay-voice", "intent_label": "teach_pythagoras.intent", "machine_generated": true}
