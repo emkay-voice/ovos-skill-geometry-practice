@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#8E24AA' width='50' height='50' style='vertical-align:bottom'/> Geometry Practice
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/icon.png' card_color='#8E24AA' width='50' height='50' style='vertical-align:bottom'/> Geometry Practice
 
 Interactive geometry quizzes and teach-then-practice - glossary term
 recognition, area/perimeter/circumference calculation, and
@@ -30,7 +30,7 @@ coloured blue, the three definitions to choose between, a dot per question
 and the score at the end. Teaching shows every term or shape as it is
 explained. Without a screen it is the same quiz by voice.
 
-<p align="center"><img src="docs/screens.svg" width="900" alt="Six quiz screens: a blue rectangle with sides 7 and 4 and a question mark; a right triangle with legs 6 and 8, hypotenuse 10 and the sum worked out; a definition question with the right answer green and the wrong pick red; a cylinder to name; Pythagoras' theorem with the squares on the sides; the score 4 / 5."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/emkay-voice/ovos-skill-geometry-practice/main/docs/screens.svg" width="900" alt="Six quiz screens: a blue rectangle with sides 7 and 4 and a question mark; a right triangle with legs 6 and 8, hypotenuse 10 and the sum worked out; a definition question with the right answer green and the wrong pick red; a cylinder to name; Pythagoras' theorem with the squares on the sides; the score 4 / 5."></p>
 
 One quiz needs the screen: `"quiz me on figures"` shows a shape (a
 rhombus, a cone, a hexagon...) and you say what it is called.
@@ -128,7 +128,7 @@ pip install ovos-skill-geometry-practice
 
 ## Development
 
-See [DEVELOPMENT.md](DEVELOPMENT.md).
+See [DEVELOPMENT.md](https://github.com/emkay-voice/ovos-skill-geometry-practice/blob/main/DEVELOPMENT.md).
 
 ## Category
 **Education**
